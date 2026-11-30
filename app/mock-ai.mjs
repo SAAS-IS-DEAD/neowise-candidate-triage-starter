@@ -1,5 +1,9 @@
 import { setTimeout as delay } from "node:timers/promises";
 
+/**
+ * @param {string} text
+ * @param {{ signal?: AbortSignal }} [options]
+ */
 export async function classify(text, { signal } = {}) {
   const lower = text.toLowerCase();
   if (lower.includes("[timeout]")) await delay(1_200, undefined, { signal });
